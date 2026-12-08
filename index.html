@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>思辨实验室 · 一念一问</title>
+  <meta name="description" content="一念一问 · 思辨实验室：一件事该不该做？问己以穷理，问天以观象。不代你决断，只把一念之问追问到底。" />
+  <meta name="theme-color" content="#f5f1e8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%239a3b2c'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23fff8f1' font-family='Songti SC,serif'%3E%E9%97%AE%3C/text%3E%3C/svg%3E" />
+  <meta name="color-scheme" content="light" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <!-- 载入过渡：一方印、一条线、两个字，展开后再退场 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-seal">问</span>
+      <span class="loader-bar"><i></i></span>
+      <span class="loader-word">一念一问</span>
+    </div>
+  </div>
+
+  <!-- 背景微光：青与朱两团极淡的雾，随滚动缓慢位移 -->
+  <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
+
+  <!-- 自绘光标：细点 + 迟滞的环，仅精确指针设备启用 -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">问</span>思辨实验室<span class="brand-sub">一念一问</span></div>
+    <div class="header-right">
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home">首页</button>
+        <button class="nav-btn" data-view="socrates">问自己</button>
+        <button class="nav-btn" data-view="chinese">问天意</button>
+      </nav>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="音效开关" aria-pressed="true" title="音效开关">
+        <span class="sound-icon" aria-hidden="true">♪</span><span class="sound-label">音效</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首页 -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-orn" aria-hidden="true">
+          <span class="yao"><i></i><i></i><i></i></span>
+        </div>
+        <h1>一件事，该不该做？</h1>
+        <p class="hero-sub">
+          事有两难：一在难决，一在难平。<br />
+          难决者问己，难平者问天。<br />
+          问己，是把前提逼出来；问天，是把位置换一换。<span class="nb">前者求明，后者求解。</span>
+        </p>
+        <div class="cards">
+          <article class="card" data-go="socrates">
+            <span class="card-glyph" aria-hidden="true">己</span>
+            <div class="card-tag">入口一 · 问自己</div>
+            <h2>穷理于己</h2>
+            <p>遇到难决的事，可置于此处。它不急于给出答案，只将那些自以为已经想妥的前提逐一逼出。它不代你做选择，只令每一处想当然都经受一次盘问。行至何处、择取何路，仍由你自己决定。</p>
+            <span class="card-link">进入 →</span>
+          </article>
+          <article class="card" data-go="chinese">
+            <span class="card-glyph" aria-hidden="true">天</span>
+            <div class="card-tag">入口二 · 问天意</div>
+            <h2>观象于天</h2>
+            <p>心中若有难平之事，写下第一个字，或报一个数。推开一扇门，得一卦，将此事重新摆列一次。它不代你决断，只将此事放回更大的时空之中。看得开一些，也看得远一些。</p>
+            <span class="card-link">进入 →</span>
+          </article>
+        </div>
+        <p class="hero-note">
+          无需注册，亦不必先通哲学。一个决定可以反复推演，一念之问亦可换个角度再叩一次。
+        </p>
+      </div>
+
+      <div class="orn-rule" aria-hidden="true"><span></span></div>
+
+      <div class="bridge">
+        <h3>两种方式，一件事</h3>
+        <p class="bridge-lead">
+          遇见难处，办法无非两种。
+        </p>
+        <div class="bridge-cols">
+          <div class="bridge-col">
+            <div class="bc-tag">问己</div>
+            <h4>求其明</h4>
+            <p>将此事拆开，逐条理清，看清漏洞所在。宜用于需把决定做扎实之时。</p>
+          </div>
+          <div class="bridge-col">
+            <div class="bc-tag">问天</div>
+            <h4>求其解</h4>
+            <p>将此事收成一个字、一个数，借一个象映照回来。宜用于心中难平、需换一位置之时。</p>
+          </div>
+        </div>
+        <p class="bridge-foot">
+          一则逼前提，一则换位置。路数不同，所做的事却是同一件：<strong>把缠住你的事，换个位置重新看一遍</strong>。
+        </p>
+        <p class="bridge-foot">
+          同一件事，可以只用其一，也可以两者皆走一遍。先问自己，想通之后仍难平，便去问天；先问天，心宽了，再回来把细节想扎实。先后不限，遍数亦不限。
+        </p>
+      </div>
+
+      <div class="bridge bridge-why">
+        <h3>一体两面</h3>
+        <p class="bridge-lead kai-quote">
+          一则讲反问，讲前提；一则讲卦象，讲天意。
+        </p>
+        <p class="bridge-lead">
+          苏格拉底让你不急于接受已有的判断，先把前提问一遍。周易让你不急于替此事下结论，先将它置入更大的格局。一则拆的是想法，一则换的是位置。
+        </p>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-mark" aria-hidden="true">记</span>
+        <p>不必在两者之间择取一个立场。<br />工具终究是工具，能在同一件事上用，方见其用处。</p>
+      </div>
+    </section>
+
+    <!-- 问自己（苏格拉底）· 入口 -->
+    <section id="view-socrates" class="view">
+      <div class="module-head">
+        <h2>问自己 —— 苏格拉底诘问与决策陪练</h2>
+        <p>
+          拿不准的时候，不向外讨答案，而是把自己的想法问清楚。这套方法来自苏格拉底：他一生少有著述，只用不断追问，逼着对话者自己发现想法里的裂缝。他称之为"助产"——把人心里本来就有的想法，一点点接生出来。
+          这里有两种玩法：「哲学诘问」是你抛出一个主张，他顺着你的话反问，直到逻辑站不住；「决策陪练」是你带来一个拿不准的决定，他专挑你没注意到的地方问——但怎么选，永远是你自己的事。
+        </p>
+        <p class="chinese-rite">选一种玩法。</p>
+      </div>
+
+      <div class="culture-divider greek-divider" aria-hidden="true">
+        <span class="cd-line"></span>
+        <span class="cd-word">ΓΝΩΘΙ ΣΕΑΥΤΟΝ</span>
+        <span class="cd-line"></span>
+      </div>
+
+      <div class="cards socrates-cards">
+        <article class="card" data-go="decision">
+          <span class="card-glyph" aria-hidden="true">断</span>
+          <div class="card-tag">玩法一 · 决策陪练</div>
+          <h2>决事 ｜ 定一件未定之事</h2>
+          <p>带来一个拿不准的决定。它会唱反调、点出盲区，借「五年后的你」回看此刻——走到哪一步、选哪条路，仍由你定。</p>
+          <span class="card-link">进入 →</span>
+        </article>
+        <article class="card" data-go="elenchus">
+          <span class="card-glyph" aria-hidden="true">问</span>
+          <div class="card-tag">玩法二 · 哲学诘问</div>
+          <h2>诘论 ｜ 破一句已成之言</h2>
+          <p>抛出一个主张，他顺着你的话反问，直到逻辑站不住。他只问，不替你下结论——裂缝要由你自己看见。</p>
+          <span class="card-link">进入 →</span>
+        </article>
+      </div>
+
+      <p class="cross-link">还是想换个角度看看？ <a href="#" data-go="chinese">去「问天意」叩一问 →</a></p>
+    </section>
+
+    <!-- 玩法一：决策陪练（独立界面） -->
+    <section id="view-decision" class="view">
+      <div class="socrates-topbar">
+        <button class="ghost sm" data-go="socrates">← 回到两种玩法</button>
+        <span class="socrates-topbar-note">问己 · 求其明</span>
+      </div>
+      <!-- 决策陪练：苏格拉底式四步决策框架 -->
+      <div id="decisionPanel">
+        <p class="decision-intro">
+          拿不准一个决定？把它写下来。苏格拉底式的「陪练」会唱反调、点出你没留意的盲区，再借「五年后的你」回看此刻——不过走到哪一步、最终选哪条路，都由你定。
+        </p>
+
+        <div class="decision-form">
+          <div class="df-row">
+            <label>我正在考虑的决定</label>
+            <textarea id="decTitle" rows="2" placeholder="例如：要不要从现在的公司离职去创业？"></textarea>
+          </div>
+          <div class="df-row">
+            <label>我目前的倾向</label>
+            <input id="decTendency" type="text" placeholder="例如：我偏向去创业" />
+          </div>
+          <div class="df-row">
+            <label>背景 · 目标 · 限制条件</label>
+            <textarea id="decContext" rows="3" placeholder="例如：28 岁，存款够半年，行业在下行，但有一个成型的产品想法和两位愿意合伙的朋友……"></textarea>
+          </div>
+        </div>
+
+        <div class="decision-examples">
+          <span class="de-label">不知道从哪聊起？点一个真实决策自动填入：</span>
+          <button class="chip" data-dtitle="要不要从现在的公司离职去创业？" data-dtend="我偏向去创业">要不要离职去创业？</button>
+          <button class="chip" data-dtitle="要不要接受外地城市的工作 offer？" data-dtend="我有点想去，但顾虑很多">要不要去外地工作？</button>
+          <button class="chip" data-dtitle="要不要考研？" data-dtend="我还在犹豫">要不要考研？</button>
+          <button class="chip" data-dtitle="要不要和现在的伴侣步入婚姻？" data-dtend="我有点不确定">要不要结婚？</button>
+        </div>
+
+        <div class="run-all">
+          <button id="runAllBtn" class="primary big">▶ 开始陪练：我按顺序陪你过一遍（推荐先点这个）</button>
+          <p class="flow-hint">会按顺序生成：① 唱反调 → ② 四个思维模型 → ③ 5 年后的自己 → ④ 事实核查。先在上面填（或点示例）你的决定，再点这里。</p>
+        </div>
+
+        <details class="steps-detail" open>
+          <summary>想自己挑着用？展开单独运行某一步 ↓</summary>
+          <div class="decision-steps">
+            <div class="step-card">
+              <div class="step-no">1</div>
+              <div class="step-body">
+                <h4>让 AI 唱反调</h4>
+                <p>三阶段：全力反驳 → 切换支持 → 中立裁判，先堵住「和稀泥」的顺从陷阱。</p>
+              </div>
+              <button class="ghost sm step-btn" data-step="devil">运行反方审查</button>
+            </div>
+            <div class="step-card">
+              <div class="step-no">2</div>
+              <div class="step-body">
+                <h4>四个思维模型</h4>
+                <p>用结构化框架拆解选项的代价。可一次跑完，也可单独挑。</p>
+                <div class="model-btns">
+                  <button class="ghost xs" data-model="matrix">选项矩阵</button>
+                  <button class="ghost xs" data-model="opp">机会成本</button>
+                  <button class="ghost xs" data-model="worst">最坏推演</button>
+                  <button class="ghost xs" data-model="sunk">沉没成本检测</button>
+                </div>
+              </div>
+              <button class="ghost sm step-btn" id="runModelsBtn">一次性跑四个</button>
+            </div>
+            <div class="step-card">
+              <div class="step-no">3</div>
+              <div class="step-body">
+                <h4>5 年后的自己</h4>
+                <p>让「穿越回来」的自己从长期视角给建议。</p>
+                <details class="profile-edit">
+                  <summary>个人档案（可选 · 写几句也行）</summary>
+                  <textarea id="decProfile" rows="5" placeholder="性格、核心价值观、重要经历、优缺点……越具体，长期视角越准。不填也能跑通用版。"></textarea>
+                </details>
+              </div>
+              <button class="ghost sm step-btn" data-step="future">穿越回来给建议</button>
+            </div>
+            <div class="step-card">
+              <div class="step-no">4</div>
+              <div class="step-body">
+                <h4>事实 vs 假设 · 低成本测试</h4>
+                <p>区分分析中混杂的事实与假设，设计可承受的现实测试。</p>
+              </div>
+              <button class="ghost sm step-btn" data-step="facts">生成核查清单</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="decision-chat" id="decisionChat"></div>
+
+        <div class="decision-composer">
+          <input id="decFollowInput" type="text" placeholder="就上面的分析继续追问（在线 / 离线苏格拉底都会回应你）" />
+          <button id="decFollowBtn" class="primary sm">追问</button>
+          <button id="decResetBtn" class="ghost sm">清空</button>
+        </div>
+
+        <p class="decision-warning">
+          ⚠️ 记住：陪练只负责把正反面都摊开、帮你看清盲区；但核对事实、承担后果、做决定的，是你自己。
+          涉及具体数字、法律、医疗、钱的事，一定自己查——我为了把话说圆，可能会编出看起来很对的证据。
+        </p>
+      </div>
+
+      <p class="cross-link">还是想换个角度看看？ <a href="#" data-go="chinese">去「问天意」叩一问 →</a></p>
+    </section>
+
+    <!-- 玩法二：哲学诘问（独立界面） -->
+    <section id="view-elenchus" class="view">
+      <div class="socrates-topbar">
+        <button class="ghost sm" data-go="socrates">← 回到两种玩法</button>
+        <span class="socrates-topbar-note">问己 · 求其明</span>
+      </div>
+      <div id="elenchusPanel">
+      <div class="settings-bar">
+        <button id="toggleSettings" class="ghost">⚙ API 设置（启用真 AI）</button>
+        <span id="aiStatus" class="ai-status">当前：离线预设模式</span>
+      </div>
+
+      <div id="settingsPanel" class="settings-panel hidden">
+        <div class="set-row">
+          <label>服务商预设</label>
+          <select id="providerSelect">
+            <option value="openai">OpenAI</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="siliconflow">硅基流动</option>
+            <option value="ollama">本地 Ollama</option>
+            <option value="custom">自定义</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <label>API Endpoint</label>
+          <input id="endpointInput" type="text" placeholder="https://.../v1/chat/completions" />
+        </div>
+        <div class="set-row">
+          <label>API Key</label>
+          <input id="keyInput" type="password" placeholder="sk-..." />
+        </div>
+        <div class="set-row">
+          <label>Model</label>
+          <input id="modelInput" type="text" placeholder="模型名" />
+        </div>
+        <div class="settings-actions">
+          <button id="saveSettings" class="primary">保存并启用</button>
+          <button id="clearSettings" class="ghost">清除（回离线）</button>
+        </div>
+        <p class="hint">
+          密钥仅保存在你浏览器本地（localStorage），不会上传到任何服务器；清除即失效。
+          若站点已部署代理（服务端持有 Key），则无需填写，所有人打开即得真 AI。
+        </p>
+      </div>
+
+      <div class="chat" id="chatBox"></div>
+
+      <div class="composer">
+        <div class="examples">
+          试试这些「主张」（苏格拉底会就其中一词追问你）：
+          <button class="chip" data-ex="为了安稳，放弃热爱的工作是明智的">为了安稳，放弃热爱的工作是明智的</button>
+          <button class="chip" data-ex="稳定的工作比热爱的工作更重要">稳定的工作比热爱的工作更重要</button>
+          <button class="chip" data-ex="年轻人应该先攒钱再谈理想">年轻人应该先攒钱再谈理想</button>
+          <button class="chip" data-ex="在该结婚的年纪就结婚，没错">在该结婚的年纪就结婚，没错</button>
+        </div>
+        <div class="input-row">
+          <input id="claimInput" type="text" placeholder="写下你的主张，例如：自由比安全更重要" />
+          <button id="sendBtn">发送</button>
+          <button id="resetBtn" class="ghost">重置</button>
+        </div>
+        <p class="hint" id="socratesHint">
+          若站点已部署代理，会自动启用真 AI，无需任何配置；你也可在「⚙ API 设置」填自己的 Key 直连。
+          都没有时，苏格拉底走内容驱动的离线诘问：先读懂你这句话在"做什么"，再引用你的原话针对性追问，一轮一轮接着问，不替你下结论。
+        </p>
+      </div>
+      </div><!-- /elenchusPanel -->
+
+      <p class="cross-link">还是想换个角度看看？ <a href="#" data-go="chinese">去「问天意」叩一问 →</a></p>
+    </section>
+
+    <!-- 问天意 -->
+    <section id="view-chinese" class="view">
+      <div class="module-head chinese-head">
+        <h2>问天意 —— 一念一答</h2>
+        <p>
+          有些事想得明白，却放不下。这时候就换个角度，借一个"象"照一照。
+          《洽闻记》里说南岳有块响石，人呼之，石应之——这里借的就是那点"一呼一应"：把心里那件事收成一个字、一个数，推一扇门，让卦象把它映照回来。
+          三扇门，问该不该、问放不放得下、问眼下的时与位。
+        </p>
+        <p class="chinese-rite">心里默念所问，再选一扇门。一念只答一次，想好了再叩。</p>
+      </div>
+
+      <div class="culture-divider bagua-divider" aria-hidden="true">
+        <span class="cd-line"></span>
+        <span class="cd-word">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</span>
+        <span class="cd-line"></span>
+      </div>
+
+      <div id="philoGates" class="gate-grid">
+        <button class="gate-card" data-gate="jue">
+          <span class="gate-glyph" aria-hidden="true">☰</span>
+          <span class="gate-no">壹</span>
+          <span class="gate-name">抉择</span>
+          <span class="gate-desc">犹豫不决时，写下此刻想到的第一个字。一句话作答。</span>
+          <span class="gate-enter">推门 →</span>
+        </button>
+        <button class="gate-card" data-gate="guan">
+          <span class="gate-glyph" aria-hidden="true">☷</span>
+          <span class="gate-no">贰</span>
+          <span class="gate-name">寻物</span>
+          <span class="gate-desc">想起东西不见时的农历月、日、时辰。三才成课，问方位与应期，也问得失。</span>
+          <span class="gate-enter">推门 →</span>
+        </button>
+        <button class="gate-card" data-gate="shi">
+          <span class="gate-glyph" aria-hidden="true">☲</span>
+          <span class="gate-no">叁</span>
+          <span class="gate-name">观象</span>
+          <span class="gate-desc">对迷茫之事报一个 1–999 的数。演六十四卦中的一卦，看此刻的时与位。</span>
+          <span class="gate-enter">推门 →</span>
+        </button>
+      </div>
+
+      <p class="gate-hint"></p>
+
+      <p class="chinese-footer">
+        一呼一应。若回音不合心意，也不必再叩第二遍。<br />
+        「问天意」依《周易》六十四卦与儒道经典演绎，借象喻理，聊备一格，不足为凭——它不替你决断，只供你换个角度看。
+      </p>
+      <p class="cross-link">想把这个决定也想清楚？ <a href="#" data-go="socrates">去「问自己」，让苏格拉底陪你过一遍 →</a></p>
+    </section>
+
+    <!-- 门内独立界面：点三扇门后进入，页面干净、直接从顶部看起 -->
+    <section id="view-oracle" class="view">
+      <div class="oracle-topbar">
+        <button class="ghost sm" id="oracleBackTop">← 回到三扇门</button>
+        <span class="oracle-topbar-note">一念一答 · 心念已至，方见其象</span>
+      </div>
+
+      <div class="oracle-stage">
+        <!-- 门内：壹 抉择 -->
+        <div id="gate-jue" class="gate-panel hidden">
+          <span class="gate-glyph" aria-hidden="true">☰</span>
+          <h3>壹 · 抉择</h3>
+          <p class="hint">写下此刻最先想到的那个字，或那件让你两难的事。</p>
+          <div class="oracle-form">
+            <input id="jueInput" type="text" maxlength="60" placeholder="例如：留，或：要不要离职" />
+            <button id="jueAskBtn" class="primary sm">叩问</button>
+          </div>
+        </div>
+
+        <!-- 门内：贰 寻物 -->
+        <div id="gate-guan" class="gate-panel hidden">
+          <span class="gate-glyph" aria-hidden="true">☷</span>
+          <h3>贰 · 寻物</h3>
+          <p class="hint">记起东西不见时的农历月、日、时辰。想不起来就凭第一感觉填。</p>
+          <div class="oracle-form time-form">
+            <label>农历月<input id="guanMonth" type="number" min="1" max="12" placeholder="1–12" /></label>
+            <label>日<input id="guanDay" type="number" min="1" max="30" placeholder="1–30" /></label>
+            <label>时辰<input id="guanHour" type="number" min="1" max="12" placeholder="1–12" /></label>
+            <button id="guanAskBtn" class="primary sm">叩问</button>
+          </div>
+          <p class="hint">时辰按地支顺序：1 子时、2 丑时……12 亥时。</p>
+        </div>
+
+        <!-- 门内：叁 观象 -->
+        <div id="gate-shi" class="gate-panel hidden">
+          <span class="gate-glyph" aria-hidden="true">☲</span>
+          <h3>叁 · 观象</h3>
+          <p class="hint">心里想着那件事，报一个 1 到 999 的数，折回通行本《周易》的六十四卦。</p>
+          <div class="oracle-form">
+            <input id="shiInput" type="number" min="1" max="999" placeholder="1–999" />
+            <button id="shiAskBtn" class="primary sm">叩问</button>
+          </div>
+        </div>
+
+        <!-- 叩问结果 -->
+        <div id="philoOut" class="philo-out hidden"></div>
+      </div>
+
+      <p class="oracle-disclaimer">
+        借象喻理，聊备一格，不足为凭——它不替你决断，只供你换个角度看。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>一念一问 · 思辨实验室 ｜ 问己求明，问天求解。</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
